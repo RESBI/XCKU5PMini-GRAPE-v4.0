@@ -117,10 +117,10 @@ Both `i_out` and `j_out` share the exact same 32-byte Little-Endian layout (four
 
 | Byte Offset | AXI Beat Position | Type | Field | Physical Dequantization Formula |
 | :---: | :---: | :---: | :---: | :--- |
-| `+0x00 .. +0x07` | Beat 0 `[63:0]` | `int64` | `fx_acc` | $a_x = G \cdot m_{\max} \cdot \text{fx\_acc} \cdot 2^{-67}$ |
-| `+0x08 .. +0x0F` | Beat 0 `[127:64]` | `int64` | `fy_acc` | $a_y = G \cdot m_{\max} \cdot \text{fy\_acc} \cdot 2^{-67}$ |
-| `+0x10 .. +0x17` | Beat 1 `[63:0]` | `int64` | `fz_acc` | $a_z = G \cdot m_{\max} \cdot \text{fz\_acc} \cdot 2^{-67}$ |
-| `+0x18 .. +0x1F` | Beat 1 `[127:64]` | `int64` | `pot_acc` | $\phi = -G \cdot m_{\max} \cdot \text{pot\_acc} \cdot 2^{-44}$ |
+| `+0x00 .. +0x07` | Beat 0 `[63:0]` | `int64` | `fx_acc` | $a_x = G \cdot m_{\max} \cdot f_{x,\text{acc}} \cdot 2^{-67}$ |
+| `+0x08 .. +0x0F` | Beat 0 `[127:64]` | `int64` | `fy_acc` | $a_y = G \cdot m_{\max} \cdot f_{y,\text{acc}} \cdot 2^{-67}$ |
+| `+0x10 .. +0x17` | Beat 1 `[63:0]` | `int64` | `fz_acc` | $a_z = G \cdot m_{\max} \cdot f_{z,\text{acc}} \cdot 2^{-67}$ |
+| `+0x18 .. +0x1F` | Beat 1 `[127:64]` | `int64` | `pot_acc` | $\phi = -G \cdot m_{\max} \cdot \text{pot}_{\text{acc}} \cdot 2^{-44}$ |
 
 > **Scaling Note**: Because the S12 barrel shifters absorb $S_{\text{shift}}$ directly inside the hardware, the host dequantization factors $2^{-67}$ and $2^{-44}$ remain constant regardless of $S_{\text{shift}}$. On diagonal tiles, particle $k$'s total self-tile force is `i_out[k] + j_out[k]`.
 
@@ -162,7 +162,7 @@ sequenceDiagram
 Approximate hardware cycles per tile:
 
 $$
-T_{\text{tile}} \approx \left\lceil \frac{N_I}{64} \right\rceil \cdot N_J + T_{\text{load\_j}} + T_{\text{wb\_jacc}} + T_{\text{drain}}
+T_{\text{tile}} \approx \left\lceil \frac{N_I}{64} \right\rceil \cdot N_J + T_{\text{load-j}} + T_{\text{wb-jacc}} + T_{\text{drain}}
 $$
 
 At 300 MHz, a 64K-particle force evaluation ($B = 2$, 3 tiles) completes in **56.3 ms** of hardware time (**38.17 Gpps** sustained, **99.4%** pipeline efficiency).

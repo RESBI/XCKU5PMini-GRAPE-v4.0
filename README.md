@@ -43,7 +43,7 @@ The GRAPE lineage follows a classic **odd/even generational split**:
 | **Implementation & Timing** | `WNS = -0.005 ns` (`TNS = -0.482 ns`, 142/517,288 endpoints), `WHS = +0.003 ns` | Vivado 2024.2, 0 routing / 0 DRC errors (see note in §2.3) |
 | **Accuracy (Plummer $N=2{,}048, \epsilon=0.02$)** | Force RMS **0.0044%** (Max 0.0163%), Pot RMS **0.0026%** | Against host IEEE-754 FP64; hardware DMA XOR-16 match |
 | **Multi-Scale Sustained Throughput** | 16K: 34.60 · 64K: 37.08 · 128K: 37.43 · 256K: **37.61 Gpps** | **90.1%–97.9%** peak efficiency; 256K Wall **36.05 Gpps** |
-| **Long-Run Stability (64K, 60,001 steps)** | **2.09 hours** continuous @ **37.08 Gpps**, `csum_fail = 0` | $2.577\times 10^{14}$ interactions; final $\|\Delta\mathbf{L}\| = 3.72\times 10^{-6}$ |
+| **Long-Run Stability (64K, 60,001 steps)** | **2.09 hours** continuous @ **37.08 Gpps**, `csum_fail = 0` | $2.577\times 10^{14}$ interactions; final $\lVert\Delta\mathbf{L}\rVert = 3.72\times 10^{-6}$ |
 
 ### 2.2 Comparison Against Benchmark GRAPE Generations & v1.0 / v3.0
 
@@ -72,9 +72,9 @@ On the exact same JingNengGuan XCKU5PMini board under identical initial conditio
 | **Resources (LUT / DSP / URAM)** | 82.3% / 0.16% / 50% | 78.6% / 86.4% / 50% | **70.8% / 80.9% / 75%** | LUT −7.8%, DSP −5.5% |
 | **Plummer Force / Pot RMS** | 0.1440% / 0.0894% | 0.0046% / 0.0026% | **0.0044% / 0.0026%** | Post-truncation negation cancels bias |
 | **64K 60,001-Step Wall Time** | 3.94 h (14,167.5 s) | 2.24 h (8,050.9 s) | **2.09 h (7,509.9 s)** | **1.07×** vs. v3, **1.89×** vs. v1 |
-| **64K Angular Momentum $\|\Delta\mathbf{L}\|$** | $1.10\times 10^{-3}$ | $5.35\times 10^{-5}$ | **$3.72\times 10^{-6}$** | **14.4×** vs. v3, **295×** vs. v1 |
-| **64K COM Displacement $\|\Delta\mathbf{r}_{\text{COM}}\|$** | **0.0438** | 3.2336 | **0.8299** | **3.90×** lower vs. v3 ($K_{\text{COM}}$ **14.6×** lower) |
-| **64K Final Total Energy $\Delta E/|E_0|$** | $+4.49\times 10^{-5}$ (0-crossing) | $+2.20\times 10^{-4}$ | $+2.35\times 10^{-4}$ | Matches v3; well below $10^{-3}$ threshold |
+| **64K Angular Momentum $\lVert\Delta\mathbf{L}\rVert$** | $1.10\times 10^{-3}$ | $5.35\times 10^{-5}$ | **$3.72\times 10^{-6}$** | **14.4×** vs. v3, **295×** vs. v1 |
+| **64K COM Displacement $\lVert\Delta\mathbf{r}_{\text{COM}}\rVert$** | **0.0438** | 3.2336 | **0.8299** | **3.90×** lower vs. v3 ($K_{\text{COM}}$ **14.6×** lower) |
+| **64K Final Total Energy $\Delta E/\lvert E_0\rvert$** | $+4.49\times 10^{-5}$ (0-crossing) | $+2.20\times 10^{-4}$ | $+2.35\times 10^{-4}$ | Matches v3; well below $10^{-3}$ threshold |
 | **64K Internal Energy Slope ($t\ge 50$)** | $+1.18\times 10^{-6}/t$ | **$+1.74\times 10^{-7}/t$** | $+5.01\times 10^{-7}/t$ | **2.35×** better vs. v1; slightly above v3 (see note below) |
 
 > [!NOTE]

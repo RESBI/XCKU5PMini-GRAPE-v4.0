@@ -117,10 +117,10 @@ FPGA 通过 PCIe Gen3 ×4（Xilinx XDMA IP Core）暴露 3 个用户态字符设
 
 | 字节偏移 | AXI Beat 位置 | 数据类型 | 字段名 | 物理反量化公式（乘以 $G \cdot m_{\max}$） |
 | :---: | :---: | :---: | :---: | :--- |
-| `+0x00 .. +0x07` | Beat 0 `[63:0]` | `int64` | `fx_acc` | $a_x = G \cdot m_{\max} \cdot \text{fx\_acc} \cdot 2^{-67}$ |
-| `+0x08 .. +0x0F` | Beat 0 `[127:64]` | `int64` | `fy_acc` | $a_y = G \cdot m_{\max} \cdot \text{fy\_acc} \cdot 2^{-67}$ |
-| `+0x10 .. +0x17` | Beat 1 `[63:0]` | `int64` | `fz_acc` | $a_z = G \cdot m_{\max} \cdot \text{fz\_acc} \cdot 2^{-67}$ |
-| `+0x18 .. +0x1F` | Beat 1 `[127:64]` | `int64` | `pot_acc` | $\phi = -G \cdot m_{\max} \cdot \text{pot\_acc} \cdot 2^{-44}$ |
+| `+0x00 .. +0x07` | Beat 0 `[63:0]` | `int64` | `fx_acc` | $a_x = G \cdot m_{\max} \cdot f_{x,\text{acc}} \cdot 2^{-67}$ |
+| `+0x08 .. +0x0F` | Beat 0 `[127:64]` | `int64` | `fy_acc` | $a_y = G \cdot m_{\max} \cdot f_{y,\text{acc}} \cdot 2^{-67}$ |
+| `+0x10 .. +0x17` | Beat 1 `[63:0]` | `int64` | `fz_acc` | $a_z = G \cdot m_{\max} \cdot f_{z,\text{acc}} \cdot 2^{-67}$ |
+| `+0x18 .. +0x1F` | Beat 1 `[127:64]` | `int64` | `pot_acc` | $\phi = -G \cdot m_{\max} \cdot \text{pot}_{\text{acc}} \cdot 2^{-44}$ |
 
 > **精度说明**：由于硬件 S12 移位器已将 $S_{\text{shift}}$ 精确吸收进 $f_{\text{sh}}$ 与 $p_{\text{sh}}$，主机反量化系数 $2^{-67}$ 与 $2^{-44}$ 为全局常数，与当前步的 $S_{\text{shift}}$ 无关。在对角瓦片上，粒子 $k$ 的完整合力为 `i_out[k] + j_out[k]`（分别对应 $j > k$ 与 $i < k$ 的两部分贡献）。
 
@@ -162,7 +162,7 @@ sequenceDiagram
 单瓦片核心计算周期近似为：
 
 $$
-T_{\text{tile}} \approx \left\lceil \frac{N_I}{64} \right\rceil \cdot N_J + T_{\text{load\_j}} + T_{\text{wb\_jacc}} + T_{\text{drain}}
+T_{\text{tile}} \approx \left\lceil \frac{N_I}{64} \right\rceil \cdot N_J + T_{\text{load-j}} + T_{\text{wb-jacc}} + T_{\text{drain}}
 $$
 
 在 300 MHz 下，64K 粒子（$B = 2$，3 个 32K 瓦片）单步总硬件计算耗时约 **56.3 ms**（有效算力 **38.17 Gpps**，管线利用率达 **99.4%**）。
