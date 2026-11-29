@@ -69,7 +69,9 @@ C++ 的 `int32_t` / `int64_t` 与 Verilog 的任意位宽向量（如 `18-bit`�
 
 在评估任何流水线改写或重构方案时，不应只看单一“总 Gpps”，而必须将总运行周期 $T_{\text{total}}$ 分解为四项正交分量：
 
-$$T_{\text{total}} = T_{\text{comp}} + T_{\text{load\_j}} + T_{\text{exposed\_io}} + T_{\text{drain}}$$
+$$
+T_{\text{total}} = T_{\text{comp}} + T_{\text{load-j}} + T_{\text{exposed-io}} + T_{\text{drain}}
+$$
 
 - **有效流水线利用率**：$\eta = \dfrac{N^2}{P \cdot T_{\text{total}}}$，其中 $P$ 为物理流水线数。
 - **有效计算占比**：$\eta_{\text{comp}} = \dfrac{T_{\text{comp}}}{T_{\text{total}}}$。

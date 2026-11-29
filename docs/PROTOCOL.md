@@ -137,7 +137,7 @@ sequenceDiagram
     participant DDR as DDR4 (\h2c_0, \c2h_0)
     participant FPGA as grape_top Core
 
-    Note over Host: 1. Scan R_max, m_max; pick S_shift; quantize all N particles
+    Note over Host: 1. Scan R_max and m_max, pick S_shift, quantize all N particles
 
     loop Upper-Triangular Tiles (0 <= bi <= bj < B)
         Host->>DDR: H2C write Tile bi to DDR_I_BASE (0x0100_0000)
